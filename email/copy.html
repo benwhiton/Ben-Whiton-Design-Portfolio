@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>BW signature – copy</title>
+<style>body{margin:0;padding:28px 20px;font-family:-apple-system,Helvetica,Arial,sans-serif;background:#fff;color:#222}
+button{font:600 17px -apple-system,Helvetica,Arial,sans-serif;background:#636c3c;color:#f9f6dd;border:0;border-radius:12px;padding:16px 22px;width:100%;max-width:420px}
+#msg{margin:12px 0 28px;font-size:15px;color:#636c3c;min-height:20px}
+#sig{display:inline-block;padding:12px 0;outline:none}
+p.help{font-size:14px;color:#666;max-width:420px;line-height:1.45}</style></head><body>
+<button id="copy">Copy signature</button>
+<div id="msg"></div>
+<div id="sig" contenteditable="true" spellcheck="false"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;">
+<tr>
+<td style="padding:0 22px 0 0;vertical-align:middle;"><a href="https://www.benwhitondesign.com" style="text-decoration:none;"><img src="https://www.benwhitondesign.com/email/bw-logo.png" width="120" height="58" alt="BW Design" style="display:block;border:0;width:120px;height:58px;"></a></td>
+<td style="border-left:2px solid #636c3c;padding:2px 0 2px 22px;vertical-align:middle;">
+<div style="font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:19px;line-height:22px;font-weight:700;letter-spacing:3px;color:#636c3c;">BEN WHITON</div>
+<div style="font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:18px;font-style:italic;font-weight:500;letter-spacing:1.5px;color:#636c3c;padding:2px 0 10px 0;">Graphic Designer</div>
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+<tr><td style="padding:0 8px 5px 0;vertical-align:middle;width:16px;"><img src="https://www.benwhitondesign.com/email/icon-phone.png" width="16" height="16" alt="" style="display:block;border:0;"></td><td style="padding:0 0 5px 0;vertical-align:middle;font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:16px;color:#636c3c;letter-spacing:0.3px;"><a href="tel:+16043693404" style="color:#636c3c;text-decoration:none;">604.369.3404</a></td></tr>
+<tr><td style="padding:0 8px 5px 0;vertical-align:middle;width:16px;"><img src="https://www.benwhitondesign.com/email/icon-mail.png" width="16" height="16" alt="" style="display:block;border:0;"></td><td style="padding:0 0 5px 0;vertical-align:middle;font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:16px;color:#636c3c;letter-spacing:0.3px;"><a href="mailto:ben@benwhitondesign.ca" style="color:#636c3c;text-decoration:none;">ben@benwhitondesign.ca</a></td></tr>
+<tr><td style="padding:0 8px 5px 0;vertical-align:middle;width:16px;"><img src="https://www.benwhitondesign.com/email/icon-pin.png" width="16" height="16" alt="" style="display:block;border:0;"></td><td style="padding:0 0 5px 0;vertical-align:middle;font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:16px;color:#636c3c;letter-spacing:0.3px;">Edmonton, AB</td></tr>
+<tr><td style="padding:0 8px 0 0;vertical-align:middle;width:16px;"><img src="https://www.benwhitondesign.com/email/icon-web.png" width="16" height="16" alt="" style="display:block;border:0;"></td><td style="padding:0 0 0 0;vertical-align:middle;font-family:Montserrat,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:16px;color:#636c3c;letter-spacing:0.3px;"><a href="https://www.benwhitondesign.com" style="color:#636c3c;text-decoration:none;">benwhitondesign.com</a></td></tr>
+</table>
+</td></tr></table></div>
+<p class="help">Then: Settings → Apps → Mail → Signature → paste into the ben@benwhitondesign.ca box → shake your phone → Undo Change Attributes.<br><br>If the button doesn't work: tap inside the signature, then tap it again and choose Select All → Copy.</p>
+<script>
+const sig=document.getElementById('sig'),msg=document.getElementById('msg');
+function fallback(){const r=document.createRange();r.selectNodeContents(sig);const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand('copy');s.removeAllRanges();return ok;}
+document.getElementById('copy').onclick=async()=>{
+ try{const html=sig.innerHTML;await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([sig.innerText],{type:'text/plain'})})]);msg.textContent='Copied! Now paste it into your Mail signature.';}
+ catch(e){msg.textContent=fallback()?'Copied! Now paste it into your Mail signature.':'Couldn\'t copy automatically. Tap the signature and use Select All → Copy.';}
+};
+</script></body></html>
